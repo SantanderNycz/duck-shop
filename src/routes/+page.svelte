@@ -59,29 +59,44 @@
         </div>
       </div>
 
-      <!-- Visual — product photo collage -->
+      <!-- Visual — editorial staggered grid -->
       <div class="flex justify-center md:justify-end">
-        <div class="relative h-80 w-80 md:h-96 md:w-96">
-          <!-- Back card: rotated left -->
-          <div class="absolute left-0 top-10 h-52 w-44 overflow-hidden rounded-2xl border border-border bg-card shadow-lg" style="transform: rotate(-7deg);">
-            <img src="/bee.webp" alt="Bee Duck" class="h-full w-full object-cover object-top" />
+        <div class="flex flex-col items-end gap-3">
+          <div class="flex gap-2.5">
+
+            <!-- Column 1: top-aligned, 3 cards -->
+            <div class="flex w-[155px] flex-col gap-2.5">
+              <div class="h-48 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+                <img src="/bee.webp" alt="Bee Duck" class="h-full w-full object-cover object-top" />
+              </div>
+              <div class="h-[122px] overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+                <img src="/paw.webp" alt="Paw Duck" class="h-full w-full object-cover object-center" />
+              </div>
+              <div class="h-[90px] overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+                <img src="/chuck-duck.jpg" alt="Chucky Duck" class="h-full w-full object-cover object-top" />
+              </div>
+            </div>
+
+            <!-- Column 2: shifted down, 2 cards -->
+            <div class="flex w-[155px] flex-col gap-2.5 pt-9">
+              <!-- Featured card -->
+              <div class="relative h-52 overflow-hidden rounded-2xl bg-card shadow-lg shadow-primary/8" style="border: 1px solid color-mix(in oklch, var(--color-primary) 22%, transparent);">
+                <img src="/beetleduck.jfif" alt="BeetleDuck" class="h-full w-full object-cover object-top" />
+                <div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/55 to-transparent px-3 py-2.5">
+                  <p class="text-[11px] font-semibold tracking-wide text-white/90">⭐ Mais popular</p>
+                </div>
+              </div>
+              <div class="h-[150px] overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+                <img src="/shakespeare.webp" alt="Shakespeare Duck" class="h-full w-full object-cover object-top" />
+              </div>
+            </div>
+
           </div>
-          <!-- Back card: rotated right -->
-          <div class="absolute right-0 bottom-6 h-48 w-40 overflow-hidden rounded-2xl border border-border bg-card shadow-lg" style="transform: rotate(6deg);">
-            <img src="/shakespeare.webp" alt="Shakespeare Duck" class="h-full w-full object-cover object-top" />
-          </div>
-          <!-- Main card: front, centered -->
-          <div class="absolute left-14 top-6 h-60 w-52 overflow-hidden rounded-2xl border border-border bg-card shadow-2xl shadow-primary/10">
-            <img src="/beetleduck.jfif" alt="BeetleDuck" class="h-full w-full object-cover object-top" />
-          </div>
-          <!-- Floating stats -->
-          <div class="absolute -right-4 top-0 rounded-2xl border border-border bg-card px-4 py-3 shadow-lg">
-            <p class="text-xs text-muted-foreground">Avaliação média</p>
-            <p class="text-xl font-bold">4.9 ⭐</p>
-          </div>
-          <div class="absolute -left-4 bottom-2 rounded-2xl border border-border bg-card px-4 py-3 shadow-lg">
-            <p class="text-xs text-muted-foreground">Patos disponíveis</p>
-            <p class="text-xl font-bold">{products.length}+</p>
+
+          <!-- Minimal counter -->
+          <div class="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <span class="h-1.5 w-1.5 rounded-full bg-primary/60"></span>
+            {products.length} designs disponíveis
           </div>
         </div>
       </div>
