@@ -1,10 +1,12 @@
 <script lang="ts">
-  import { products } from '$lib/data/products';
   import ProductCard from '$lib/components/product-card.svelte';
   import { MagnifyingGlass, Funnel, X, SortAscending, Bird } from 'phosphor-svelte';
   import { page } from '$app/stores';
   import ProductCardSkeleton from '$lib/components/product-card-skeleton.svelte';
   import { onMount } from 'svelte';
+  import type { Product } from '$lib/types';
+
+  let { data } = $props();
 
   let loading = $state(true);
 
@@ -13,8 +15,8 @@
     return () => clearTimeout(t);
   });
 
-  const allCategories = [...new Set(products.map(p => p.category))];
-  const maxPrice = Math.ceil(Math.max(...products.map(p => p.price)));
+  const allCategories = [...new Set(data.products.map((p: Product) => p.category))];
+  const maxPrice = Math.ceil(Math.max(...data.products.map((p: Product) => p.price)));
 
   const initialCategory = $page.url.searchParams.get('categoria');
   let searchQuery = $state($page.url.searchParams.get('q') ?? '');
@@ -26,8 +28,8 @@
   let filtersOpen = $state(false);
 
   const filteredProducts = $derived(
-    products
-      .filter(p => {
+    data.products
+      .filter((p: Product) => {
         if (searchQuery) {
           const q = searchQuery.toLowerCase();
           if (!p.name.toLowerCase().includes(q) && !p.description.toLowerCase().includes(q)) return false;
@@ -89,7 +91,7 @@
       Catálogo
     </h1>
     <p class="text-muted-foreground">
-      {filteredProducts.length} de {products.length} patos encontrados
+      {filteredProducts.length} de {data.products.length} patos encontrados
     </p>
   </div>
 
@@ -165,7 +167,7 @@
                 />
                 <span class="text-sm">{cat}</span>
                 <span class="ml-auto text-xs text-muted-foreground">
-                  {products.filter(p => p.category === cat).length}
+                  {data.products.filter((p: Product) => p.category === cat).length}
                 </span>
               </label>
             {/each}

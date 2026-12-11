@@ -1,10 +1,22 @@
 {
-	"/": [],
-	"/carrinho": [
-		"src/routes/carrinho/+page.ts"
+	"/": [
+		"src/routes/+layout.server.ts",
+		"src/routes/+layout.server.ts"
 	],
-	"/privacidade": [],
-	"/produtos": [],
-	"/produto/[id]": [],
-	"/sobre": []
+	"/carrinho": [
+		"src/routes/carrinho/+page.ts",
+		"src/routes/+layout.server.ts"
+	],
+	"/privacidade": [
+		"src/routes/+layout.server.ts"
+	],
+	"/produtos": [
+		"src/routes/+layout.server.ts"
+	],
+	"/produto/[id]": [
+		"src/routes/+layout.server.ts"
+	],
+	"/sobre": [
+		"src/routes/+layout.server.ts"
+	]
 }

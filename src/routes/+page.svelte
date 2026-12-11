@@ -1,9 +1,11 @@
 <script lang="ts">
-  import { products } from '$lib/data/products';
   import ProductCard from '$lib/components/product-card.svelte';
   import { ArrowRight, Package, ShieldCheck, Recycle, Smiley, Tag, Code, UsersThree, Bird, Laptop, Crown, Butterfly, Gift, Flag } from 'phosphor-svelte';
+  import type { Product } from '$lib/types';
 
-  const featured = products.filter(p => p.inStock).slice(0, 6);
+  let { data } = $props();
+
+  const featured = data.products.filter((p: Product) => p.inStock).slice(0, 6);
 
   const colA = ['/bee.webp', '/emily.jpg', '/fiona.jpg', '/ganduck.jpg', '/de-volta.jpg'];
   const colB = ['/beetleduck.jfif', '/ozzy-osduck.jpg', '/pumpkin.jpg', '/shakespeare.webp', '/it-the-duck.jpg'];
@@ -17,7 +19,7 @@
     { name: 'Portugal',     icon: Flag,      iconColor: 'text-primary',      desc: 'Orgulhosamente PT' },
   ].map(c => ({
     ...c,
-    count: products.filter(p => p.category === c.name).length,
+    count: data.products.filter((p: Product) => p.category === c.name).length,
   }));
 </script>
 

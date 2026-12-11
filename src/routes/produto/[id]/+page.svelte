@@ -1,12 +1,14 @@
 <script lang="ts">
   import { page } from '$app/stores';
-  import { products } from '$lib/data/products';
   import { cart } from '$lib/stores/cart.svelte';
+  import type { Product } from '$lib/types';
   import { ShoppingCart, ArrowLeft, Check, Heart, ShareNetwork, Star, MapPin, Bird } from 'phosphor-svelte';
   import { toasts } from '$lib/stores/toast';
 
+  let { data } = $props();
+
   const productId = parseInt($page.params.id!);
-  const product = products.find(p => p.id === productId);
+  const product = $derived(data.products.find((p: Product) => p.id === productId));
 
   let addedToCart = $state(false);
   let isFavorited = $state(false);
@@ -14,9 +16,9 @@
   let shared = $state(false);
   let imageError = $state(false);
 
-  const related = product
-    ? products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4)
-    : [];
+  const related = $derived(product
+    ? data.products.filter((p: Product) => p.category === product.category && p.id !== product.id).slice(0, 4)
+    : []);
 
   const mockReviews = [
     { name: 'Ana M.', rating: 5, text: 'Adorei! O pato chegou embalado lindamente e é ainda mais fofo ao vivo. Recomendo muito!', date: 'Jan 2025' },
@@ -49,7 +51,7 @@
   const formatPrice = (price: number) =>
     price.toLocaleString('pt-PT', { style: 'currency', currency: 'EUR' });
 
-  const badgeClass = product ? 'bg-muted/80 text-muted-foreground' : '';
+  const badgeClass = $derived(product ? 'bg-muted/80 text-muted-foreground' : '');
 </script>
 
 <svelte:head>
