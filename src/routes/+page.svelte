@@ -5,6 +5,10 @@
 
   const featured = products.filter(p => p.inStock).slice(0, 6);
 
+  const colA = ['/bee.webp', '/emily.jpg', '/fiona.jpg', '/ganduck.jpg', '/de-volta.jpg'];
+  const colB = ['/beetleduck.jfif', '/ozzy-osduck.jpg', '/pumpkin.jpg', '/shakespeare.webp', '/it-the-duck.jpg'];
+  const colC = ['/chuck-duck.jpg', '/dwight.jfif', '/paw.webp', '/bee.webp', '/emily.jpg'];
+
   const categories = [
     { name: 'Tech & Geek', icon: Laptop,    iconColor: 'text-primary',      desc: 'Para developers e geeks' },
     { name: 'Personagens',  icon: Crown,     iconColor: 'text-accent',       desc: 'Ícones pop culture' },
@@ -59,44 +63,43 @@
         </div>
       </div>
 
-      <!-- Visual — editorial staggered grid -->
+      <!-- Visual — infinite vertical marquee -->
       <div class="flex justify-center md:justify-end">
-        <div class="flex flex-col items-end gap-3">
-          <div class="flex gap-2.5">
-
-            <!-- Column 1: top-aligned, 3 cards -->
-            <div class="flex w-[155px] flex-col gap-2.5">
-              <div class="h-48 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-                <img src="/bee.webp" alt="Bee Duck" class="h-full w-full object-cover object-top" />
-              </div>
-              <div class="h-[122px] overflow-hidden rounded-xl border border-border bg-card shadow-sm">
-                <img src="/paw.webp" alt="Paw Duck" class="h-full w-full object-cover object-center" />
-              </div>
-              <div class="h-[90px] overflow-hidden rounded-xl border border-border bg-card shadow-sm">
-                <img src="/chuck-duck.jpg" alt="Chucky Duck" class="h-full w-full object-cover object-top" />
-              </div>
-            </div>
-
-            <!-- Column 2: shifted down, 2 cards -->
-            <div class="flex w-[155px] flex-col gap-2.5 pt-9">
-              <!-- Featured card -->
-              <div class="relative h-52 overflow-hidden rounded-2xl bg-card shadow-lg shadow-primary/8" style="border: 1px solid color-mix(in oklch, var(--color-primary) 22%, transparent);">
-                <img src="/beetleduck.jfif" alt="BeetleDuck" class="h-full w-full object-cover object-top" />
-                <div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/55 to-transparent px-3 py-2.5">
-                  <p class="text-[11px] font-semibold tracking-wide text-white/90">⭐ Mais popular</p>
+        <div
+          class="flex h-[520px] gap-2.5 overflow-hidden"
+          style="mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);"
+        >
+          <!-- Col A: scroll up -->
+          <div class="w-[148px] shrink-0 overflow-hidden">
+            <div class="scroll-up flex flex-col gap-2.5">
+              {#each [...colA, ...colA] as src}
+                <div class="h-44 shrink-0 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+                  <img {src} alt="Duck" class="h-full w-full object-cover object-center" />
                 </div>
-              </div>
-              <div class="h-[150px] overflow-hidden rounded-xl border border-border bg-card shadow-sm">
-                <img src="/shakespeare.webp" alt="Shakespeare Duck" class="h-full w-full object-cover object-top" />
-              </div>
+              {/each}
             </div>
-
           </div>
 
-          <!-- Minimal counter -->
-          <div class="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <span class="h-1.5 w-1.5 rounded-full bg-primary/60"></span>
-            {products.length} designs disponíveis
+          <!-- Col B: scroll down -->
+          <div class="w-[148px] shrink-0 overflow-hidden">
+            <div class="scroll-down flex flex-col gap-2.5">
+              {#each [...colB, ...colB] as src}
+                <div class="h-44 shrink-0 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+                  <img {src} alt="Duck" class="h-full w-full object-cover object-center" />
+                </div>
+              {/each}
+            </div>
+          </div>
+
+          <!-- Col C: scroll up (offset) -->
+          <div class="w-[148px] shrink-0 overflow-hidden">
+            <div class="scroll-up-b flex flex-col gap-2.5">
+              {#each [...colC, ...colC] as src}
+                <div class="h-44 shrink-0 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+                  <img {src} alt="Duck" class="h-full w-full object-cover object-center" />
+                </div>
+              {/each}
+            </div>
           </div>
         </div>
       </div>
@@ -256,3 +259,24 @@
     </div>
   </div>
 </section>
+
+<style>
+  @keyframes marquee-up {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-50%); }
+  }
+  @keyframes marquee-down {
+    from { transform: translateY(-50%); }
+    to   { transform: translateY(0); }
+  }
+
+  .scroll-up   { animation: marquee-up   24s linear infinite; }
+  .scroll-down { animation: marquee-down 24s linear infinite; }
+  .scroll-up-b { animation: marquee-up   24s -9s linear infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-up,
+    .scroll-down,
+    .scroll-up-b { animation-play-state: paused; }
+  }
+</style>
