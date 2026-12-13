@@ -5,13 +5,13 @@
 
   let { data } = $props();
 
-  const featured = data.products.filter((p: Product) => p.inStock).slice(0, 6);
+  const featured = $derived(data.products.filter((p: Product) => p.inStock).slice(0, 6));
 
   const colA = ['/bee.webp', '/emily.jpg', '/fiona.jpg', '/ganduck.jpg', '/de-volta.jpg'];
   const colB = ['/beetleduck.jfif', '/ozzy-osduck.jpg', '/pumpkin.jpg', '/shakespeare.webp', '/it-the-duck.jpg'];
   const colC = ['/chuck-duck.jpg', '/dwight.jfif', '/paw.webp', '/bee.webp', '/emily.jpg'];
 
-  const categories = [
+  const categories = $derived([
     { name: 'Tech & Geek', icon: Laptop,    iconColor: 'text-primary',      desc: 'Para developers e geeks' },
     { name: 'Personagens',  icon: Crown,     iconColor: 'text-accent',       desc: 'Ícones pop culture' },
     { name: 'Animais',      icon: Butterfly, iconColor: 'text-primary',      desc: 'O reino animal' },
@@ -20,7 +20,7 @@
   ].map(c => ({
     ...c,
     count: data.products.filter((p: Product) => p.category === c.name).length,
-  }));
+  })));
 </script>
 
 <svelte:head>

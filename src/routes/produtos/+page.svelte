@@ -15,8 +15,8 @@
     return () => clearTimeout(t);
   });
 
-  const allCategories = [...new Set(data.products.map((p: Product) => p.category))];
-  const maxPrice = Math.ceil(Math.max(...data.products.map((p: Product) => p.price)));
+  const allCategories = $derived([...new Set(data.products.map((p: Product) => p.category))] as string[]);
+  const maxPrice = $derived(Math.ceil(Math.max(...data.products.map((p: Product) => p.price))));
 
   const initialCategory = $page.url.searchParams.get('categoria');
   let searchQuery = $state($page.url.searchParams.get('q') ?? '');

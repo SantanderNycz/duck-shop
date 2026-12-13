@@ -1,10 +1,16 @@
 import { createClient } from '@supabase/supabase-js';
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from '$env/static/private';
+import { env } from '$env/dynamic/private';
 import type { Product } from '$lib/types';
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
 export async function fetchProducts(): Promise<Product[]> {
+  const { SUPABASE_URL, SUPABASE_ANON_KEY } = env;
+
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY || SUPABASE_URL.includes('placeholder')) {
+    throw new Error('Supabase not configured');
+  }
+
+  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
   const { data, error } = await supabase
     .from('products')
     .select('*')
